@@ -7,8 +7,7 @@ TARGET_HOME="${HOME:-}"
 DRY_RUN=0
 BACKUP_DIR=""
 
-# Complete direct Arch package set installed during the rice session.
-# Keep this exact order in sync with README.md and validate.sh.
+# Complete direct Arch package set required by the rice configuration.
 PACKAGES=(
     hyprland
     hyprpolkitagent
@@ -30,6 +29,8 @@ PACKAGES=(
     lua
     playerctl
     lm_sensors
+    python
+    brightnessctl
 )
 
 AUDIO_UNITS=(
@@ -54,10 +55,10 @@ Options:
   -h, --help         Show this help.
 
 Packages installed (single pacman -S --needed transaction; sudo used when available):
-  pacman -S --needed hyprland hyprpolkitagent mako swaybg fuzzel waybar wireplumber pipewire pipewire-audio pipewire-pulse xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk matugen network-manager-applet luciole kitty lua playerctl lm_sensors
+  pacman -S --needed hyprland hyprpolkitagent mako swaybg fuzzel waybar wireplumber pipewire pipewire-audio pipewire-pulse xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk matugen network-manager-applet luciole kitty lua playerctl lm_sensors python brightnessctl
 
-CPU temperature is hardware-blocked on hosts without a sensor and no temperature
-module is enabled in Waybar; lm_sensors is installed for hardware monitoring tools.
+CPU temperature uses Waybar's k10temp sensor module; it requires a supported host
+sensor (e.g. an AMD CPU with k10temp).
 EOF
 }
 
@@ -97,7 +98,6 @@ REQUIRED_SOURCES=(
     hypr/config/monitors.lua
     hypr/config/input.lua
     hypr/config/keybinds.lua
-    hypr/config/tray.lua
     hypr/config/windowsWorkspaces.lua
     hypr/config/misc.lua
     hypr/theme.lua
@@ -199,7 +199,6 @@ for section in \
     monitors \
     input \
     keybinds \
-    tray \
     windowsWorkspaces \
     misc
 do
