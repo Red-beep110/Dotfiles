@@ -16,7 +16,7 @@ Everything in this repo is a subject to change.
 - mako: notifications
 - fuzzel: application launcher
 - waybar: status bar
-- wallpaper: swaybg
+- swaybg: wallpapers
 
 # Installation
 
