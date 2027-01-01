@@ -24,11 +24,21 @@ Refer to [Keybinds.md](Keybinds.md)
 
 # Installation
 
+clone the repo:
+
+```bash
+git clone https://github.com/Red-beep110/Dotfiles
+```
+cd into the repo:
+```bash
+cd path/to/dir/
+```
+
 ```bash
 ./install.sh
 ```
 
-If you wish to test the dotfiles first, you can using:
+You can test the dotfiles first using:
 
 ```bash
 ./install.sh --dry-run
