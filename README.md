@@ -4,7 +4,7 @@ Everything in this repo is a subject to change.
 
 ### Basic information
 - No animations. You could call this "performance" focused dots.
-- These dots offer status bar, application launcher, intuitive workspace switching, notification bar (EXPERIMENTAL!) and an adaptive wallpaper pallete (matugen script to change the dots color scheme based on your wallpaper. It is located in: pallete/apply_wallpaper.sh - ALSO VERY EXPERIMENTAL!)
+- These dots offer status bar, application launcher, intuitive workspace switching, notification bar (EXPERIMENTAL!) and an adaptive wallpaper pallete (matugen script to change the dots color scheme based on your wallpaper. It is located in: palette/apply-wallpaper.sh - ALSO VERY EXPERIMENTAL!)
 - Things like monitors, additional keybinds, autostart and more entries in defaults.lua must be added or changed manually of course.
 
 ### Status bar
@@ -20,7 +20,7 @@ Everything in this repo is a subject to change.
 - kitty: terminal
 
 ### Keybinds
-Refer to 
+Refer to [Keybinds.md](Keybinds.md)
 
 # Installation
 
