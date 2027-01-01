@@ -1,4 +1,4 @@
-Vibecoded dotfiles, very early version.
+Opinionated & vibecoded dotfiles, very early version.
 The dotfiles are now in a working state. Needless to say, they're very bare-bones.
 Everything in this repo is a subject to change.
 
@@ -17,6 +17,10 @@ Everything in this repo is a subject to change.
 - fuzzel: application launcher
 - waybar: status bar
 - swaybg: wallpapers
+- kitty: terminal
+
+### Keybinds
+Refer to 
 
 # Installation
 
