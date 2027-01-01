@@ -1,0 +1,44 @@
+# Matugen 4.2.0 config for the minimal desktop palette.
+# Output paths are ABSOLUTE on purpose:
+#   - apply-wallpaper.sh passes -c <this file> and NO --prefix, so matugen writes
+#     directly to the live paths below.
+#   - offline tests pass --prefix "$DRAFT_ROOT/.dry-run-root", which redirects
+#     every absolute output under "$DRAFT_ROOT/.dry-run-root/..." without touching
+#     live config.
+# Relative paths in input_path resolve relative to THIS config file (verified in
+# matugen 4.2 template.rs get_absolute_paths()).
+
+[config]
+version_check = false
+caching = false
+source_color_index = 2
+
+# Do not let matugen touch the wallpaper. swaybg is restarted explicitly by
+# apply-wallpaper.sh (matugen would otherwise default to trying `awww img`).
+[config.wallpaper]
+set = false
+command = ""
+
+# Generated Hyprland Lua module, required from hyprland.lua via require("theme").
+# Destination: @HOME@/.config/hypr/theme.lua
+[templates.hyprland]
+input_path = "./templates/theme.lua.tpl"
+output_path = "@HOME@/.config/hypr/theme.lua"
+
+# Complete Waybar stylesheet (waybar-config.before.jsonc stays untouched).
+# Destination: @HOME@/.config/waybar/style.css
+[templates.waybar]
+input_path = "./templates/waybar-style.css.tpl"
+output_path = "@HOME@/.config/waybar/style.css"
+
+# Complete mako config (non-color options preserved from mako.before.conf).
+# Destination: @HOME@/.config/mako/config
+[templates.mako]
+input_path = "./templates/mako.conf.tpl"
+output_path = "@HOME@/.config/mako/config"
+
+# Complete fuzzel config (non-color options preserved from fuzzel.before.ini).
+# Destination: @HOME@/.config/fuzzel/fuzzel.ini
+[templates.fuzzel]
+input_path = "./templates/fuzzel.ini.tpl"
+output_path = "@HOME@/.config/fuzzel/fuzzel.ini"

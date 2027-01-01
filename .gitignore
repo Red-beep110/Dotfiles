@@ -1,0 +1,19 @@
+# Editor/OS noise
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Backups and temporary state
+*.pre-*
+*.bak
+*.tmp
+*.orig
+*.rej
+
+# Shell history and caches
+.history*
+*.log
+.cache/
+__pycache__/
+*.pyc

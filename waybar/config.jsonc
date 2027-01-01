@@ -1,0 +1,72 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 4,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "wireplumber",
+        "cpu",
+        "temperature",
+        "memory"
+    ],
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "show-special": false,
+        "workspace-taskbar": {
+            "enable": false
+        },
+        "ignore-workspaces": [
+            ".*[^0-9].*"
+        ],
+        "all-outputs": false,
+        "sort-by": "number",
+        "tooltip": false,
+        "active-only": false,
+        "move-to-monitor": true
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%H:%M}",
+        "interval": 60,
+        "tooltip": false
+    },
+    "cpu": {
+        "format": "CPU {usage}%",
+        "interval": 1,
+        "tooltip": false
+    },
+    "memory": {
+        "format": "RAM {used:0.1f}/{total:0.1f} GiB",
+        "interval": 1,
+        "tooltip": false
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 4,
+        "show-passive-items": false,
+        "tooltip": false
+    },
+    "wireplumber": {
+        "node-type": "Audio/Sink",
+        "format": "VOL {volume}%",
+        "format-muted": "MUTED",
+        "scroll-step": 1,
+        "max-volume": 100,
+        "tooltip": false,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "temperature": {
+        "hwmon-by-name": "k10temp",
+        "input-filename": "temp1_input",
+        "format": "TEMP {temperatureC}°C",
+        "interval": 1,
+        "tooltip": false
+    }
+}
