@@ -29,10 +29,14 @@ clone the repo:
 ```bash
 git clone https://github.com/Red-beep110/Dotfiles
 ```
+
 cd into the repo:
+
 ```bash
 cd path/to/dir/
 ```
+
+Use the install.sh script:
 
 ```bash
 ./install.sh
