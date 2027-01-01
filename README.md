@@ -2,6 +2,21 @@ Vibecoded dotfiles, very early version.
 The dotfiles are now in a working state. Needless to say, they're very bare-bones.
 Everything in this repo is a subject to change.
 
+### Basic information
+No animations. You could call this "performance" focused dots.
+These dots offer status bar, application launcher, intuitive workspace switching, notification bar (EXPERIMENTAL!) and an adaptive wallpaper pallete (matugen script to change the dots color scheme based on your wallpaper. It is located in: pallete/apply_wallpaper.sh - ALSO VERY EXPERIMENTAL!)
+Things like monitors, additional keybinds, autostart and more entries in defaults.lua must be added or changed manually of course.
+
+### Status bar
+Left side: Workspaces
+Center: Clock - format: :%H:%M
+Right side: Tray, volume, CPU usage + temps and ram usage
+
+### Main components
+1. mako: notifications
+2. fuzzel: application launcher
+3. waybar: status bar
+
 # Install
 
 ```bash
