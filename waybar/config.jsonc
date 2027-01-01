@@ -63,7 +63,7 @@
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     "temperature": {
-        "hwmon-by-name": "k10temp",
+        "hwmon-by-name": "@CPU_HWMON@",
         "input-filename": "temp1_input",
         "format": "TEMP {temperatureC}°C",
         "interval": 1,

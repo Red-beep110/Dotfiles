@@ -31,6 +31,7 @@ window#waybar {
 #clock,
 #memory,
 #cpu,
+#temperature,
 #wireplumber,
 #tray {
     padding: 0 10px;

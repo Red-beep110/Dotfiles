@@ -57,8 +57,8 @@ Options:
 Packages installed (single pacman -S --needed transaction; sudo used when available):
   pacman -S --needed hyprland hyprpolkitagent mako swaybg fuzzel waybar wireplumber pipewire pipewire-audio pipewire-pulse xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk matugen network-manager-applet luciole kitty lua playerctl lm_sensors python brightnessctl
 
-CPU temperature uses Waybar's k10temp sensor module; it requires a supported host
-sensor (e.g. an AMD CPU with k10temp).
+CPU temperature uses Waybar's temperature module with a sensor auto-detected at
+install time (k10temp on AMD, coretemp on Intel; @CPU_HWMON@ in waybar/config.jsonc).
 EOF
 }
 
@@ -163,13 +163,17 @@ render_file() {
     log "$( (( DRY_RUN )) && printf 'DRY-RUN: ' )render $source -> $destination"
     if (( ! DRY_RUN )); then
         # Literal string replacement handles '&', '|', and spaces in paths safely.
-        python3 - "$source" "$destination" "$mode" "$TARGET_HOME" "$WALLPAPER" <<'PY'
+        python3 - "$source" "$destination" "$mode" "$TARGET_HOME" "$WALLPAPER" "$CPU_HWMON" <<'PY'
 from pathlib import Path
 import sys
 
-source, destination, mode, home, wallpaper = sys.argv[1:6]
+source, destination, mode, home, wallpaper, cpu_hwmon = sys.argv[1:7]
 text = Path(source).read_text(encoding="utf-8")
-text = text.replace("@WALLPAPER@", wallpaper).replace("@HOME@", home)
+text = (
+    text.replace("@WALLPAPER@", wallpaper)
+    .replace("@HOME@", home)
+    .replace("@CPU_HWMON@", cpu_hwmon)
+)
 dest = Path(destination)
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(text, encoding="utf-8")
@@ -177,6 +181,39 @@ dest.chmod(int(mode, 8))
 PY
     fi
 }
+
+detect_cpu_hwmon() {
+    # Prefer a CPU sensor driver that is already present in sysfs.
+    local name_file name
+    for name_file in /sys/class/hwmon/hwmon*/name; do
+        [[ -r "$name_file" ]] || continue
+        name="$(cat "$name_file" 2>/dev/null || true)"
+        case "$name" in
+            k10temp*) printf 'k10temp\n'; return 0 ;;
+        esac
+    done
+    for name_file in /sys/class/hwmon/hwmon*/name; do
+        [[ -r "$name_file" ]] || continue
+        name="$(cat "$name_file" 2>/dev/null || true)"
+        case "$name" in
+            coretemp*) printf 'coretemp\n'; return 0 ;;
+        esac
+    done
+
+    # Fall back to CPU vendor if sensor modules are not loaded yet (e.g. chroot/ISO).
+    local vendor
+    vendor="$(awk -F: '/^vendor_id/ {gsub(/[[:space:]]/, "", $2); print $2; exit}' /proc/cpuinfo 2>/dev/null || true)"
+    case "$vendor" in
+        AuthenticAMD) printf 'k10temp\n' ;;
+        GenuineIntel) printf 'coretemp\n' ;;
+        *)
+            printf 'k10temp\n'
+            printf 'warning: could not detect k10temp or coretemp; defaulting to k10temp. Edit hwmon-by-name in waybar/config.jsonc if needed.\n' >&2
+            ;;
+    esac
+}
+
+CPU_HWMON="$(detect_cpu_hwmon)"
 
 # 1. Packages: single unified pacman transaction (sudo only for pacman, if available).
 PACMAN_CMD=(pacman -S --needed "${PACKAGES[@]}")
@@ -188,6 +225,7 @@ run "${PACMAN_CMD[@]}"
 
 # 2. Configuration: install every component unconditionally.
 log "Installing rice configuration..."
+log "CPU temperature sensor (hwmon-by-name): $CPU_HWMON"
 render_file "$SOURCE_DIR/hypr/hyprland.lua" "$TARGET_HOME/.config/hypr/hyprland.lua"
 for section in \
     defaults \
@@ -206,7 +244,7 @@ do
 done
 install_file "$SOURCE_DIR/hypr/theme.lua" "$TARGET_HOME/.config/hypr/theme.lua"
 install_file "$SOURCE_DIR/hypr/scripts/notification-center" "$TARGET_HOME/.config/hypr/scripts/notification-center" 755
-install_file "$SOURCE_DIR/waybar/config.jsonc" "$TARGET_HOME/.config/waybar/config.jsonc"
+render_file "$SOURCE_DIR/waybar/config.jsonc" "$TARGET_HOME/.config/waybar/config.jsonc"
 install_file "$SOURCE_DIR/waybar/style.css" "$TARGET_HOME/.config/waybar/style.css"
 install_file "$SOURCE_DIR/mako/config" "$TARGET_HOME/.config/mako/config"
 install_file "$SOURCE_DIR/fuzzel/fuzzel.ini" "$TARGET_HOME/.config/fuzzel/fuzzel.ini"
