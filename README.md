@@ -15,7 +15,8 @@ Everything in this repo is a subject to change.
 ### Main components
 - mako: notifications
 - fuzzel: application launcher
-- waybar: status bar.
+- waybar: status bar
+- wallpaper: swaybg
 
 # Installation
 
